@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>✨ Premium Link Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0b0f1c 0%, #1a1f33 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            margin: 0;
+        }
+
+        .card {
+            background: rgba(18, 22, 40, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 42px;
+            width: 100%;
+            max-width: 440px;
+            padding: 32px 24px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(120, 160, 255, 0.1) inset;
+        }
+
+        h2 {
+            color: white;
+            font-weight: 600;
+            font-size: 1.9rem;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        h2 span {
+            background: #2f3b6b;
+            font-size: 1rem;
+            padding: 4px 12px;
+            border-radius: 100px;
+            color: #b3cbff;
+            font-weight: 400;
+        }
+
+        .subhead {
+            color: #9ba9d6;
+            font-size: 0.95rem;
+            margin-bottom: 28px;
+            border-left: 3px solid #4870ff;
+            padding-left: 16px;
+            background: rgba(72, 112, 255, 0.08);
+            border-radius: 0 12px 12px 0;
+            line-height: 1.4;
+        }
+
+        /* Ad section */
+        .ad-box {
+            background: #101624;
+            border-radius: 28px;
+            padding: 24px 16px 18px 16px;
+            margin-bottom: 24px;
+            border: 1px solid #2d344f;
+            box-shadow: inset 0 2px 5px #00000055, 0 10px 15px -8px black;
+        }
+
+        .ad-label {
+            display: flex;
+            justify-content: space-between;
+            color: #a0acd9;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+            font-weight: 500;
+        }
+
+        .ad-sim {
+            background: #1f253e;
+            border-radius: 18px;
+            height: 130px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #5f6b9b;
+            font-size: 0.9rem;
+            border: 1px dashed #3d466b;
+            background-image: repeating-linear-gradient(45deg, #222a44 0px, #222a44 15px, #1b2138 15px, #1b2138 30px);
+            margin-bottom: 20px;
+        }
+
+        .ad-sim span {
+            background: #00000040;
+            padding: 8px 18px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            font-weight: 500;
+            color: #cbd5ff;
+            border: 1px solid #4c5792;
+        }
+
+        .timer-display {
+            background: #06080f;
+            border-radius: 60px;
+            padding: 16px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #37416b;
+            margin-top: 8px;
+        }
+
+        .timer-text {
+            color: #e0e6ff;
+            font-weight: 500;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .timer-text .icon {
+            font-size: 1.4rem;
+        }
+
+        .big-timer {
+            font-size: 2.2rem;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            background: #1d2442;
+            padding: 6px 18px;
+            border-radius: 40px;
+            color: white;
+            letter-spacing: 3px;
+            box-shadow: 0 0 10px #3f4fae;
+            border: 1px solid #5e74d6;
+        }
+
+        /* button style */
+        .action-btn {
+            width: 100%;
+            background: #243056;
+            border: none;
+            border-radius: 60px;
+            padding: 20px 12px;
+            color: #afc0ff;
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 0.7px;
+            margin: 20px 0 12px 0;
+            border: 1px solid #414d82;
+            box-shadow: 0 6px 0 #0b0f1f;
+            transition: 0.1s linear;
+            cursor: pointer;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .action-btn.active {
+            background: #4870ff;
+            color: white;
+            border-color: #a2bcff;
+            box-shadow: 0 6px 0 #1d2b70;
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .action-btn.active:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #1d2b70;
+        }
+
+        .action-btn.secondary {
+            background: #1c233f;
+            border-color: #404c81;
+            box-shadow: 0 5px 0 #0b0f20;
+            color: #bbccff;
+        }
+
+        .action-btn.secondary.active {
+            background: #24a060;
+            border-color: #8cf0b5;
+            box-shadow: 0 5px 0 #0d572c;
+            color: white;
+        }
+
+        .info-note {
+            background: #0d1328;
+            border-radius: 30px;
+            padding: 20px 20px;
+            margin: 18px 0 8px;
+            border: 1px solid #2d365b;
+        }
+
+        .link-placeholder {
+            background: #010314;
+            border-radius: 40px;
+            padding: 16px 24px;
+            font-size: 1rem;
+            word-break: break-all;
+            color: #778cda;
+            border: 1px solid #344639;
+            font-family: monospace;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .fake-link {
+            color: #4e619b;
+            font-style: italic;
+        }
+
+        .small-note {
+            color: #6e7fb3;
+            font-size: 0.8rem;
+            margin-top: 12px;
+            text-align: center;
+            border-top: 1px dashed #2b3452;
+            padding-top: 16px;
+        }
+
+        .flex-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .badge {
+            background: #2f3f70;
+            padding: 4px 8px;
+            border-radius: 30px;
+            color: white;
+            font-size: 0.75rem;
+        }
+
+        button {
+            touch-action: manipulation;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>
+            📦 Link Generator 
+            <span>pro</span>
+        </h2>
+        <div class="subhead">
+            ⚡ MediaFire Direct · Wait & Download
+        </div>
+
+        <!-- 20 second ad section -->
+        <div class="ad-box" id="adSection">
+            <div class="ad-label">
+                <span>⏳ Advertisement (20s)</span>
+                <span>🔥 Please wait to skip</span>
+            </div>
+            <div class="ad-sim">
+                <span>📺 Sponsored Content</span>
+            </div>
+            <!-- Timer display 20 sec -->
+            <div class="timer-display">
+                <div class="timer-text">
+                    <span class="icon">⏱️</span> Please wait
+                </div>
+                <div class="big-timer" id="adTimer">20</div>
+            </div>
+        </div>
+
+        <!-- First button : generate download link (initially disabled) -->
+        <button class="action-btn" id="generateBtn" disabled>
+            ⏳ Will be active after 20 seconds
+        </button>
+
+        <!-- Second phase section (10 seconds and final download) -->
+        <div class="info-note" id="downloadSection" style="display: none;">
+            <div style="margin-bottom: 16px;">
+                <span class="badge">Step 2/2</span>
+            </div>
+            <!-- 10 second timer / status -->
+            <div class="timer-display" style="margin-bottom: 18px;" id="secondTimerBlock">
+                <span class="timer-text">⏳ Preparing your link</span>
+                <span class="big-timer" id="secondTimer">10</span>
+            </div>
+
+            <!-- Download button (initially hidden/disabled) -->
+            <button class="action-btn secondary" id="downloadBtn" disabled>
+                🔒 Please wait
+            </button>
+
+            <!-- Mediafire link will appear here after download button click -->
+            <div class="link-placeholder" id="mediafireLink" style="display: none; margin-top: 20px;">
+                <span>🔗 mediafire.com/file/...</span>
+                <span style="font-size:1.4rem;">↗️</span>
+            </div>
+        </div>
+
+        <div class="small-note">
+            ⚡ Make sure your internet connection is stable.<br>
+            Mobile Friendly · Clean UI
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // state management
+            let adTimerInterval = null;
+            let secondTimerInterval = null;
+
+            // DOM elements
+            const adTimerEl = document.getElementById('adTimer');
+            const generateBtn = document.getElementById('generateBtn');
+            const downloadSection = document.getElementById('downloadSection');
+            const secondTimerEl = document.getElementById('secondTimer');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const mediafireLinkDiv = document.getElementById('mediafireLink');
+
+            // initial values
+            let adSecondsLeft = 20;
+            let secondSecondsLeft = 10;
+
+            // 1) First timer (20 seconds)
+            function startAdTimer() {
+                // Disable generate button and update text
+                generateBtn.disabled = true;
+                generateBtn.classList.remove('active');
+                generateBtn.innerText = `⏳ Please wait ${adSecondsLeft} seconds`;
+
+                adTimerInterval = setInterval(() => {
+                    adSecondsLeft -= 1;
+                    adTimerEl.innerText = adSecondsLeft;
+
+                    // Update generate button text
+                    generateBtn.innerText = `⏳ Please wait ${adSecondsLeft} seconds`;
+
+                    if (adSecondsLeft <= 0) {
+                        clearInterval(adTimerInterval);
+                        adTimerEl.innerText = '0';
+                        // Activate generate button
+                        generateBtn.disabled = false;
+                        generateBtn.classList.add('active');
+                        generateBtn.innerText = '⚡ GENERATE DOWNLOAD LINK ⚡';
+                    }
+                }, 1000);
+            }
+
+            // 2) Start second phase (on generate click)
+            function startSecondPhase() {
+                // Fade the ad section
+                document.getElementById('adSection').style.opacity = '0.5';
+
+                // Hide generate button
+                generateBtn.style.display = 'none';
+
+                // Show download section
+                downloadSection.style.display = 'block';
+
+                // Start second timer (10 sec)
+                secondSecondsLeft = 10;
+                secondTimerEl.innerText = secondSecondsLeft;
+                downloadBtn.disabled = true;
+                downloadBtn.classList.remove('active');
+                downloadBtn.innerText = `⏳ Please wait ${secondSecondsLeft} seconds`;
+
+                secondTimerInterval = setInterval(() => {
+                    secondSecondsLeft -= 1;
+                    secondTimerEl.innerText = secondSecondsLeft;
+
+                    // Update download button text
+                    downloadBtn.innerText = `⏳ Please wait ${secondSecondsLeft} seconds`;
+
+                    if (secondSecondsLeft <= 0) {
+                        clearInterval(secondTimerInterval);
+                        secondTimerEl.innerText = '0';
+                        downloadBtn.disabled = false;
+                        downloadBtn.classList.add('active');
+                        downloadBtn.innerText = '📥 START DOWNLOAD 📥';
+                    }
+                }, 1000);
+            }
+
+            // 3) Download button click -> open Mediafire
+            function openMediaFire() {
+                // REPLACE THIS WITH YOUR ACTUAL MEDIAFIRE LINK
+                const mediafireActualURL = 'https://www.mediafire.com/file/your-file-link-here'; 
+                
+                // Open in new tab
+                window.open(mediafireActualURL, '_blank');
+
+                // Show dummy link in UI
+                mediafireLinkDiv.style.display = 'flex';
+                // Update download button text
+                downloadBtn.innerText = '✔️ Download started';
+            }
+
+            // ---- Event listeners -----
+
+            // Start 20 sec timer when page loads
+            window.addEventListener('load', function() {
+                startAdTimer();
+            });
+
+            // Generate button click
+            generateBtn.addEventListener('click', function() {
+                if (!generateBtn.disabled) {
+                    startSecondPhase();
+                }
+            });
+
+            // Download button click
+            downloadBtn.addEventListener('click', function() {
+                if (!downloadBtn.disabled) {
+                    openMediaFire();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
